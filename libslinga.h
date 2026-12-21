@@ -67,6 +67,16 @@ typedef enum
     SLINGA_ACTION_REPLAY_PARTITION_TOO_LARGE,         ///< @brief Action Replay: The uncompressed partition is too big
     SLINGA_ACTION_REPLAY_EXTENDED_RAM_MISSING,        ///< @brief Action Replay: Extended RAM missing. We need this for decompression
 
+    SLINGA_VCD_CARD_BIOS_FUNCTION_MISSING = 0x300,    ///< @brief VCD card: the BIOS has no function to read the VCD card ROM
+    SLINGA_VCD_CARD_READ_FAILED = 0x301,              ///< @brief VCD card: the BIOS failed to read the VCD card ROM
+
+    SLINGA_MODEM_NO_ANSWER = 0x400,                   ///< @brief Modem: the firmware doesn't answer AT
+    SLINGA_MODEM_COMMAND_FAILED = 0x401,              ///< @brief Modem: an AT command failed
+    SLINGA_MODEM_NOT_SET_UP = 0x402,                  ///< @brief Modem: modemSetup() wasn't called, or the firmware restarted since
+    SLINGA_MODEM_PROGRAM_FAILED = 0x403,              ///< @brief Modem: the AT** loader refused or stopped answering
+    SLINGA_MODEM_TIMEOUT = 0x404,                     ///< @brief Modem: the program on the modem didn't start or stalled
+    SLINGA_MODEM_FIRMWARE_CHECKSUM_MISMATCH = 0x405,  ///< @brief Modem firmware: the dump doesn't match the payload's byte sum
+
 } SLINGA_ERROR;
 
 /**  @brief Languages supported by the Saturn BIOS */

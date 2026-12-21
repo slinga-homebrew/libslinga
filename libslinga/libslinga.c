@@ -9,6 +9,10 @@
 #include "../devices/saturn.h"
 #include "../devices/ram.h"
 #include "../devices/action_replay.h"
+#include "../devices/vcd_card_firmware.h"
+#include "../devices/modem_firmware.h"
+#include "../devices/modem.h"
+#include "../devices/serial.h"
 
 PDEVICE_HANDLER g_Device_Handlers[MAX_DEVICE_TYPE] = {0};
 
@@ -46,6 +50,11 @@ SLINGA_ERROR Slinga_Init(void)
                 Saturn_RegisterHandler(device_type, &g_Device_Handlers[device_type]);
                 break;
     #endif
+    #ifdef INCLUDE_SERIAL
+            case DEVICE_SERIAL:
+                Serial_RegisterHandler(device_type, &g_Device_Handlers[device_type]);
+                break;
+    #endif
     #ifdef INCLUDE_RAM
             case DEVICE_RAM:
                 RAM_RegisterHandler(device_type, &g_Device_Handlers[device_type]);
@@ -54,6 +63,21 @@ SLINGA_ERROR Slinga_Init(void)
     #ifdef INCLUDE_ACTION_REPLAY
             case DEVICE_ACTION_REPLAY:
                 ActionReplay_RegisterHandler(device_type, &g_Device_Handlers[device_type]);
+                break;
+    #endif
+    #ifdef INCLUDE_VCD_CARD_FIRMWARE
+            case DEVICE_VCD_CARD_FIRMWARE:
+                VcdCardFirmware_RegisterHandler(device_type, &g_Device_Handlers[device_type]);
+                break;
+    #endif
+    #ifdef INCLUDE_MODEM_FIRMWARE
+            case DEVICE_MODEM_FIRMWARE:
+                ModemFirmware_RegisterHandler(device_type, &g_Device_Handlers[device_type]);
+                break;
+    #endif
+    #ifdef INCLUDE_MODEM
+            case DEVICE_MODEM:
+                Modem_RegisterHandler(device_type, &g_Device_Handlers[device_type]);
                 break;
     #endif
             default:

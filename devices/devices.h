@@ -25,5 +25,12 @@ typedef enum
     DEVICE_SATIATIOR = 6,      ///< @brief SATIATOR ODE
     DEVICE_MODE = 7,           ///< @brief MODE ODE
 
+    // firmware dumps, read-only with one file
+    DEVICE_VCD_CARD_FIRMWARE = 8, ///< @brief VCD card firmware
+    DEVICE_MODEM_FIRMWARE = 9,    ///< @brief NetLink firmware
+
+    // modems
+    DEVICE_MODEM = 10,            ///< @brief NetLink / Saturn modem (stub)
+
     MAX_DEVICE_TYPE,          ///< @brief Max device value
 } DEVICE_TYPE;
