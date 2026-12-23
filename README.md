@@ -16,14 +16,17 @@ The following devices are planned to be supported. I am open to adding any devic
 |---|:---:|:---:|---|
 |Internal Memory|:heavy_check_mark:|:heavy_check_mark:||
 |Cartridge Memory|:heavy_check_mark:|:heavy_check_mark:||
-|Serial Link||||
+|Serial Link|||Stub only for now|
 |RAM|Partially Implemented|Partially Implemented|Helper device used to read\dump memory for Save Game Copier. Not the same as Internal\Cartridge memory|
-|CD||||
+|CD|Not tested yet||Read only. Lists the .BUP saves in the CD's SATSAVES folder. Requires Jo Engine|
 |Action Replay Plus Cartridge|:heavy_check_mark:|| Read only support checked in. Requires Action Replay Plus (with 1 and/or 4MB RAM expansion). Write support seems really hard so no plan at the moment...|
-|Satiator ODE|||Current code is not MIT|
-|MODE ODE|||Current code is not MIT|
-|Fenrir ODE|||Need library from developer|
-|Phoebe/Rhea ODE|||Phoebe/Rhea do not currently support writing to the SD card AFAIK. Need support from developer|
+|Satiator ODE|||Require MIT licensed library from the developer|
+|MODE ODE|||Require MIT licensed library from the developer|
+|Fenrir ODE|||Require MIT licensed library from the developer|
+|Phoebe/Rhea ODE|||Require MIT licensed library from the developer|
+|NetLink / Saturn Modem|||Stub only for now. Requires Jo Engine|
+|VCD Card Firmware|Not tested yet||Read only. One file: dumps the VCD card's firmware|
+|NetLink Firmware|Not tested yet||Read only. One file: dumps the NetLink's firmware. Requires Jo Engine|
 
 ## Shim Layer ##
 

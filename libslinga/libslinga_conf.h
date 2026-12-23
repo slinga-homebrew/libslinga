@@ -16,7 +16,7 @@
 #define INCLUDE_CARTRIDGE         1
 #define INCLUDE_SERIAL            1 // stub for now
 #define INCLUDE_RAM               1
-//#define INCLUDE_CD              1
+#define INCLUDE_CD                1 // needs Jo Engine's jo_fs_* (directory listing)
 #define INCLUDE_ACTION_REPLAY     1
 #define INCLUDE_VCD_CARD_FIRMWARE 1
 #define INCLUDE_MODEM_FIRMWARE    1 // needs Jo Engine's jo_modem_hw_* (modem.c)

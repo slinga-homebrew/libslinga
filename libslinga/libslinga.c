@@ -13,6 +13,7 @@
 #include "../devices/modem_firmware.h"
 #include "../devices/modem.h"
 #include "../devices/serial.h"
+#include "../devices/cd.h"
 
 PDEVICE_HANDLER g_Device_Handlers[MAX_DEVICE_TYPE] = {0};
 
@@ -58,6 +59,11 @@ SLINGA_ERROR Slinga_Init(void)
     #ifdef INCLUDE_RAM
             case DEVICE_RAM:
                 RAM_RegisterHandler(device_type, &g_Device_Handlers[device_type]);
+                break;
+    #endif
+    #ifdef INCLUDE_CD
+            case DEVICE_CD:
+                Cd_RegisterHandler(device_type, &g_Device_Handlers[device_type]);
                 break;
     #endif
     #ifdef INCLUDE_ACTION_REPLAY

@@ -77,6 +77,9 @@ typedef enum
     SLINGA_MODEM_TIMEOUT = 0x404,                     ///< @brief Modem: the program on the modem didn't start or stalled
     SLINGA_MODEM_FIRMWARE_CHECKSUM_MISMATCH = 0x405,  ///< @brief Modem firmware: the dump doesn't match the payload's byte sum
 
+    SLINGA_CD_INVALID_BUP_HEADER = 0x500,             ///< @brief CD: the file is too short or its .BUP header is wrong
+    SLINGA_CD_READ_FAILED = 0x501,                    ///< @brief CD: reading the save data from the CD failed
+
 } SLINGA_ERROR;
 
 /**  @brief Languages supported by the Saturn BIOS */
