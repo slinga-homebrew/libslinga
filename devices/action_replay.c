@@ -387,7 +387,7 @@ static SLINGA_ERROR decompress_partition(const unsigned char *src, unsigned int 
     unsigned int dest_size = 0;
     int result = 0;
 
-    if(!src || !src_size || !dest || !dest_size)
+    if(!src || !src_size || !partition_info)
     {
         return SLINGA_INVALID_PARAMETER;
     }

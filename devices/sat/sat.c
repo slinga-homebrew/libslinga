@@ -6,7 +6,6 @@
  */
 #include "sat.h"
 
-#include <stdio.h>
 
 //
 // Saturn saves are stored in 128-byte blocks (every other byte is valid, see skip_bytes)
@@ -772,8 +771,9 @@ static SLINGA_ERROR copy_metadata(PSAVE_METADATA metadata, const unsigned char* 
     memcpy(metadata->savename, temp_save.savename, MAX_SAVENAME);
     metadata->savename[MAX_SAVENAME] = '\0'; //savename is MAX_SAVENAME + 1 bytes long
 
-    snprintf(metadata->filename, MAX_FILENAME, "%s.BUP", metadata->savename); // .BUP extension will always fit
-    metadata->filename[MAX_FILENAME] = '\0'; //filename is MAX_FILENAME + 1 bytes long
+    // the filename is the save name, so Read, QueryFile and Delete find the save
+    // by the filename List returns (find_save() compares against the save name)
+    memcpy(metadata->filename, metadata->savename, MAX_SAVENAME + 1);
 
     memcpy(metadata->comment, temp_save.comment, MAX_COMMENT);
     metadata->comment[MAX_COMMENT] = '\0'; //comment is MAX_COMMMENT + 2 bytes long
@@ -2131,7 +2131,7 @@ static SLINGA_ERROR count_bitmap(const unsigned char* bitmap, unsigned int bitma
 {
     unsigned int count = 0;
 
-    const uint8_t NIBBLE_LOOKUP_TABLE[16] =
+    const unsigned char NIBBLE_LOOKUP_TABLE[16] =
     {
         0, 1, 1, 2, 1, 2, 2, 3,
         1, 2, 2, 3, 2, 3, 3, 4
