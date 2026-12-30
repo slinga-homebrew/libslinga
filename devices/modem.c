@@ -5,6 +5,7 @@
  *  @bug Only tested through the firmware dump demo on a US NetLink.
  */
 #include "modem.h"
+#include "../libslinga/saturn.h" // get_cartridge_type()
 
 #if defined(INCLUDE_MODEM) || defined(INCLUDE_MODEM_FIRMWARE)
 
@@ -350,11 +351,18 @@ static void waitUntilReady(void);
  *
  * @remarks The first call blocks about 0.7 s and restarts the modem (dropping any call).
  *          Later calls return the cached result.
+ * @remarks The modem sits in the cartridge slot, so when the slot holds a known backup or
+ *          RAM cartridge it isn't probed at all. The probe writes to the modem's scratch
+ *          register, and the second address it tries (0x04895001) is in the cartridge's CS1
+ *          area: on a backup cartridge that mirrors its memory there (Yabause does), the
+ *          probe passes and writes into the save data.
  *
  * @return SLINGA_SUCCESS if the modem is present, SLINGA_DEVICE_NOT_PRESENT if not
  */
 SLINGA_ERROR modemIsPresent(void)
 {
+    SATURN_CARTRIDGE_TYPE cartType = CARTRIDGE_NONE;
+    SLINGA_ERROR result = SLINGA_SUCCESS;
     bool found = false;
     unsigned int now = 0;
 
@@ -365,6 +373,15 @@ SLINGA_ERROR modemIsPresent(void)
             return SLINGA_SUCCESS;
         }
 
+        return SLINGA_DEVICE_NOT_PRESENT;
+    }
+
+    // a known backup or RAM cartridge is in the slot, so the modem can't be there
+    result = get_cartridge_type(&cartType);
+    if(result == SLINGA_SUCCESS)
+    {
+        g_ModemState.isChecked = true;
+        g_ModemState.isPresent = false;
         return SLINGA_DEVICE_NOT_PRESENT;
     }
 
